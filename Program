@@ -1,0 +1,104 @@
+#include <iostream>
+#include <iomanip>
+#include <cmath>
+#include <string>
+#include <fstream>
+using namespace std;
+
+void Stars(ofstream& outdata, const string& label, double cost) {
+    int starCount = cost / 10; 
+    outdata << left << setw(20) << label << ": ";
+    for (int i = 0; i < starCount; ++i) {
+        outdata << "*";
+    }
+    outdata << endl;
+}
+
+
+int main() {
+ofstream outdata;
+char ans = 0;
+char outputfile[20];
+string name;
+int percent;
+double check, income = 0;
+double rent, utilities=0, car=0, insurance=0, additional=0, remainder=0, cost = 0, fees = 0, savings; 
+cout << "Budget Planner\n";
+cout << "Enter check amount: ";
+cin >> check;
+income = check;
+cout << "Would you like to add another check? (y/n): ";
+cin >> ans;
+if (ans == 'y' || ans == 'Y'){
+  cout << "Enter check amount: ";
+  cin >> check;
+  income += check;
+  cout << "Would you like to add another check (y/n)? ";
+  cin >> ans;
+   }
+cout << "Enter rent amount: ";
+cin >> rent;
+if (rent >=0){
+      cout << "Enter utilities: ";
+      cin >> utilities;}
+  
+
+cout << "Enter car payment: ";
+  cin >> car;
+  if (car <=0){
+  cout << "0";}
+  else {
+      cout << "Enter car insurance price: ";
+    cin >> insurance;
+  }
+
+
+cout << "Do you have any additional fees (y/n)? ";
+cin >> ans;
+while (ans == 'y'|| ans == 'Y') {
+  cout << "Enter the type of fee (ex. gym membership): ";
+  cin >> name;
+  cout << "Enter the fee amount: ";
+  cin >> additional;
+  fees += additional;
+cout << "Do you have any more additional fees (y/n)? ";
+cin >> ans;
+ }
+  cost = rent + utilities + car + insurance + fees;
+cout << "\nTotal Deducations: " << cost << endl;
+remainder = income - cost;
+cout << "Remainder: " << remainder ;
+
+
+cout << "\nWould you like to place any remainder in savings?(y/n): ";
+  cin >> ans;
+  if (ans == 'y'|| ans == 'Y')
+cout << "What percentage of your remaining check would you like to save? ";
+  cin >> percent ;
+  savings = remainder * percent/100;
+  cost = cost + savings;
+  remainder = income - cost;
+  
+cout << "\nThe remainder of your check left is: $" << remainder << endl;
+cout << "Enter your name to see a report of your expenses: ";
+cin >> outputfile;
+outdata.open(outputfile, ios::app  );
+outdata << "Budget Planner" << endl << "------------------------------------" <<endl;
+  outdata << left << setw(30) << "\nExpense" << setw(10) << "Cost" << endl << "------------------------------------" << endl;
+  outdata << left << setw(30) << "Starting Amount " << setw(10) << income <<  endl << "------------------------------------" <<endl;
+  outdata << left << setw(30) << "Utilities" << fixed << setprecision(2) << setw(10) << utilities << endl;
+  outdata << left << setw(30) << "Car Payment" << fixed << setprecision(2) <<  setw(10) << car << endl;
+  outdata << left << setw(30) << "Car Insurance" << fixed << setprecision(2) <<  setw(10) << insurance << endl;
+  outdata << left << setw(30) << "Additional Fees" << fixed << setprecision(2) <<  setw(10) << fees << endl;
+  outdata << left << setw(30) << "Savings" <<fixed << setprecision(2) <<  setw(10) << savings << endl << "------------------------------------" << endl;
+   outdata << left << setw(30) << "Total Costs" << fixed << setprecision(2) << setw(10) << cost << endl << "------------------------------------" << endl;
+  outdata << left << setw(30) << "Remaining" << fixed << setprecision(2) << setw(10) << remainder << endl;
+  outdata << "\nSpending Chart" << endl << "---------------------------------------------------------------------------------------------------------------------------" << endl;
+  Stars(outdata, "Rent", rent);
+  Stars(outdata, "Utilities", utilities);
+  Stars(outdata, "Car Payment", car);
+  Stars(outdata, "Car Insurance", insurance);
+  Stars(outdata, "Additional Fees", fees);
+  outdata.close();
+
+}
